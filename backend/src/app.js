@@ -34,7 +34,7 @@ function createApp() {
   // API routes (v1 prefix can be added later).
   app.use("/api", healthRoutes);
   app.use("/api/auth", authRoutes);
-  app.use("/api/leads", authMiddleware, leadRoutes);
+  app.use("/api/leads", leadRoutes);
 
   app.use(notFound);
   app.use(errorHandler);

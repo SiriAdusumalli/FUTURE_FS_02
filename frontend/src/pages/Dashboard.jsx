@@ -12,7 +12,10 @@ function Dashboard() {
   const [activeLead, setActiveLead] = useState(null);
   const [showAddForm, setShowAddForm] = useState(false);
   const [newLead, setNewLead] = useState({ name: "", email: "", source: "" });
-
+   const handleLogout = () => {
+    localStorage.removeItem("crm_token");
+    window.location.href = "/login";
+  };
   const sortedLeads = useMemo(() => {
     return [...leads].sort(
       (a, b) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime()
@@ -73,6 +76,22 @@ function Dashboard() {
     <main className="dashboard-page">
       <div className="dashboard-shell">
         <Navbar onAddLead={() => setShowAddForm((prev) => !prev)} />
+
+<button
+  onClick={handleLogout}
+  style={{
+    position: "absolute",
+    top: "20px",
+    right: "20px",
+    padding: "8px 12px",
+    background: "red",
+    color: "white",
+    border: "none",
+    cursor: "pointer"
+  }}
+>
+  Logout
+</button>
 
         {showAddForm ? (
           <section className="add-lead-card">
